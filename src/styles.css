@@ -161,6 +161,68 @@ nav.sidebar {
   margin-top: 5px;
 }
 
+/* ── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  header {
+    padding: 0 12px;
+    gap: 10px;
+    height: 48px;
+  }
+  header .divider,
+  .header-meta { display: none; }
+
+  #worldview-select {
+    flex: 1;
+    max-width: none;
+  }
+
+  /* Stack canvas above, sidebar below */
+  .body { flex-direction: column; }
+
+  nav.sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  nav.sidebar::-webkit-scrollbar { display: none; }
+
+  .sidebar-label,
+  .sidebar-divider,
+  .sidebar-stats { display: none; }
+
+  #viz-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .viz-btn {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+  }
+  .viz-btn .btn-desc { display: none; }
+
+  #tooltip {
+    max-width: calc(100vw - 32px);
+    font-size: 12px;
+  }
+
+  #instructions {
+    font-size: 9px;
+    letter-spacing: 1px;
+    bottom: 10px;
+  }
+}
+
 /* ── No data message ─────────────────────────────────────────────────────── */
 .no-data-msg {
   display: flex;

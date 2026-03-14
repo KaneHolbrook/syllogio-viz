@@ -79,6 +79,11 @@ const App = (() => {
     buildUI();
     render();
     window.addEventListener('resize', () => render());
+
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isTouch) {
+      document.getElementById('instructions').textContent = 'Pinch to zoom · Drag to pan · Tap nodes for details';
+    }
   }
 
   return { init, tooltip };

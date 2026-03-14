@@ -134,10 +134,20 @@ const ForceGraph = (() => {
 
     // Tooltip
     const tip = App.tooltip;
+
+    function showTip(d, x, y) {
+      tip.innerHTML = `<div class="tip-domain">${d.thesis === '_default' ? 'Unassigned' : d.thesis}</div>${d.text}<div class="tip-meta">${d.degree} connection${d.degree !== 1 ? 's' : ''}</div>`;
+      tip.style.display = "block";
+      const W = window.innerWidth;
+      tip.style.left = (x + 16 + 300 > W ? x - 316 : x + 16) + "px";
+      tip.style.top  = (y + 10) + "px";
+    }
+
+    let touchHideTimer = null;
+
     nodeEl
       .on("mouseover", (evt, d) => {
-        tip.innerHTML = `<div class="tip-domain">${d.thesis === '_default' ? 'Unassigned' : d.thesis}</div>${d.text}<div class="tip-meta">${d.degree} connection${d.degree !== 1 ? 's' : ''}</div>`;
-        tip.style.display = "block";
+        showTip(d, evt.pageX, evt.pageY);
         linkEl.attr("stroke-opacity", l => {
           const sid = typeof l.source === 'object' ? l.source.id : l.source;
           const tid = typeof l.target === 'object' ? l.target.id : l.target;
@@ -152,6 +162,14 @@ const ForceGraph = (() => {
       .on("mouseout", () => {
         tip.style.display = "none";
         linkEl.attr("stroke-opacity", 0.3);
+      })
+      .on("touchstart", (evt, d) => {
+        if (touchHideTimer) clearTimeout(touchHideTimer);
+        const touch = evt.touches[0];
+        const W = window.innerWidth;
+        // Position above the finger so it isn't hidden by the hand
+        showTip(d, touch.pageX, touch.pageY - 120);
+        touchHideTimer = setTimeout(() => { tip.style.display = "none"; }, 2500);
       });
 
     // Simulation
