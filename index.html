@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syllogio Visualizer</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Syllogio</h1>
+    <div class="divider"></div>
+    <select id="worldview-select"></select>
+    <span class="header-meta">Knowledge Web Visualizer</span>
+  </header>
+
+  <div class="body">
+    <nav class="sidebar">
+      <div class="sidebar-label">Visualization</div>
+      <div id="viz-buttons"></div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-stats">
+        <div><strong id="stat-props">—</strong> propositions</div>
+        <div><strong id="stat-args">—</strong> arguments</div>
+        <div><strong id="stat-theses">—</strong> theses</div>
+      </div>
+    </nav>
+
+    <div id="canvas-container">
+      <div id="instructions">Scroll to zoom · Drag to pan · Hover nodes for details</div>
+    </div>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <!-- D3 v7 -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+
+  <!-- Data -->
+  <script src="data/worldviews.js"></script>
+
+  <!-- Visualizations -->
+  <script src="src/visualizations/force-graph.js"></script>
+  <script src="src/visualizations/topo-map.js"></script>
+  <script src="src/visualizations/chord.js"></script>
+
+  <!-- App controller -->
+  <script src="src/app.js"></script>
+
+</body>
+</html>
